@@ -57,26 +57,25 @@ test("renders public-facing academic and ADD project information", async () => {
   assert.doesNotMatch(html, /Project management/);
 });
 
-test("uses date-ordered publication data for the three homepage highlights", async () => {
+test("features selected papers and the arrival window diagram", async () => {
   const response = await render();
   assert.equal(response.status, 200);
-
   const html = await response.text();
-  assert.match(html, /International journal papers/);
-  assert.match(html, /International conference papers/);
-  assert.doesNotMatch(html, /Published journal articles/);
-  assert.doesNotMatch(html, /Published international conference papers/);
-  assert.doesNotMatch(html, /Registered patents/);
-  assert.doesNotMatch(html, /Core research programs/);
-  assert.match(html, /Latest published work/);
-  assert.match(html, /Scientific Reports/);
-  assert.match(html, /Jong-ryul Choi, Minkwon Jeon, Si Won Choi, and Taegeun Oh/);
-  assert.match(html, /href="https:\/\/doi\.org\/10\.1038\/s41598-026-56045-z"/);
-  assert.match(html, /href="https:\/\/doi\.org\/10\.5281\/zenodo\.21787811"/);
-  assert.match(html, /href="https:\/\/github\.com\/vailab-oh\/vailab-repo\/tree\/main\/UxV\/Path-Planning\/TA-RRT"/);
-  assert.doesNotMatch(html, /Biocybernetics and Biomedical Engineering/);
-  assert.doesNotMatch(html, /Journal of Aerospace Information Systems/);
-  assert.doesNotMatch(html, /2024 IEEE International Conference on Consumer Electronics/);
+  assert.match(html, /Selected Publications/);
+  assert.match(html, /Arrival window/);
+  for (const title of ["Time-Window-Aware Sampling-Based", "TriV-Net:", "XGate-Net:", "No-reference Sharpness"]) {
+    assert.ok(html.includes(title), title);
+  }
+  assert.ok(html.includes("10.2514/1.I011985"));
+  assert.ok(html.includes("10.1016/j.imavis.2026.106314"));
+  assert.ok(html.includes("UxV/Path-Planning/TWA-RRT"));
+});
+
+test("lists the current undergraduate researchers", async () => {
+  const html = await (await render("/people")).text();
+  assert.match(html, /Minkwon Jeon/);
+  assert.match(html, /Geunhyung Lee/);
+  assert.equal((html.match(/class="member-card"/g) || []).length, 2);
 });
 
 test("matches the homepage and Research page across four shared areas", async () => {
@@ -96,10 +95,10 @@ test("matches the homepage and Research page across four shared areas", async ()
   assert.match(html, /Intelligent path planning/);
   assert.match(html, /Computer vision &amp; multi-task perception/);
   assert.match(html, /Medical image intelligence/);
-  assert.match(html, /research-autonomy\.webp/);
-  assert.match(html, /research-path-planning\.webp/);
-  assert.match(html, /research-perception\.webp/);
-  assert.match(html, /research-medical-imaging\.png/);
+  assert.match(html, /Selected publications/);
+  assert.match(html, /Scientific Reports/);
+  assert.match(html, /Journal of Aerospace Information Systems/);
+  assert.doesNotMatch(html, /<img[^>]+research-autonomy/);
   assert.doesNotMatch(html, /Image quality &amp; visual signal processing/);
 });
 
