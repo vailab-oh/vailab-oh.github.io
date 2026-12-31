@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 const navItems = [
+  ["Home", "/"],
   ["Research", "/research"],
   ["Projects", "/projects"],
   ["People", "/people"],
@@ -20,8 +21,8 @@ export function SiteHeader() {
         <nav className="main-nav" aria-label="Primary navigation">
           {navItems.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
         </nav>
-        <a className="header-cta" href="https://github.com/taegeun-oh/Vision-AI" target="_blank" rel="noreferrer">
-          Code &amp; Data <span aria-hidden="true">↗</span>
+        <a className="header-cta" href="https://github.com/vailab-oh/vailab-repo" target="_blank" rel="noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
         </a>
       </div>
     </header>
@@ -32,7 +33,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="footer-grid">
-        <div><p className="eyebrow">Vision & Autonomous Intelligence Lab · 오태근 교수 연구실</p><h2>From visual evidence to reliable intelligent action.</h2></div>
+        <div><p className="eyebrow">Vision & Autonomous Intelligence Lab · 오태근 교수 연구실</p><h2>Department of Electronic Engineering</h2></div>
         <div className="footer-contact">
           <span>Dong Seoul University · 동서울대학교</span><span>Seongnam, Gyeonggi-do, Korea</span><a href="mailto:tgoh@du.ac.kr">tgoh@du.ac.kr</a>
         </div>

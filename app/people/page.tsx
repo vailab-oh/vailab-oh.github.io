@@ -13,7 +13,6 @@ export default function PeoplePage() {
   const undergraduateResearchers = [
     { name: "Minkwon Jeon", initials: "MJ", topic: "UAV Situation Perception" },
     { name: "Geunhyung Lee", initials: "GL", topic: "UAV Collision Avoidance" },
-    { name: "Jiseong Yang", initials: "JY", topic: "Research focus to be confirmed" },
   ];
 
   return <PageFrame>

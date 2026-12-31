@@ -1,76 +1,73 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ProfileLinks } from "@/components/ProfileLinks";
 import { RecruitmentCallout } from "@/components/RecruitmentCallout";
 import { PageFrame } from "@/components/SiteShell";
-import {
-  latestPublications,
-  publishedPublicationCounts,
-} from "@/data/publications";
+import { publications } from "@/data/publications";
 import { researchAreas } from "@/data/research";
 import { featuredNews } from "@/data/news";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata = { alternates: { canonical: "/" } };
+
+const selected = ["oh-time-window-uav", "jang-triv-net", "jang-xgate-net", "oh-camera-shaken"]
+  .flatMap(id => publications.filter(p => p.id === id));
+
+function PlanningFigure() {
+  const paper = publications.find(p => p.id === "oh-time-window-uav");
+  return <figure className="planning">
+    <svg viewBox="0 0 540 272" role="img" aria-label="At fixed speed the shortest route arrives early, the middle route arrives within the required time window, and the longest arrives late." fontFamily="Arial, sans-serif" fontSize="16" fill="#142b49">
+      <g fill="#e2e7ed" stroke="#a6b2c0"><path d="M130 79l26 -29 42 12 -3 38 -54 4Z"/><path d="M328 113l45 -10 30 43 -20 28 -61 -12Z"/><path d="M208 148l38 -22 45 17 -15 36 -58 -3Z"/></g>
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M46 119L492 86" stroke="#607389" strokeWidth="2.4" strokeDasharray="9 6"/>
+        <path d="M46 119L125 124 225 111 306 63 398 55 492 86" stroke="#164f91" strokeWidth="4"/>
+        <path d="M46 119L118 34 229 28 318 42 420 19 492 86" stroke="#946337" strokeWidth="2.6" strokeDasharray="2 6"/>
+      </g>
+      <circle cx="46" cy="119" r="6"/><circle cx="492" cy="86" r="6"/>
+      <text x="25" y="146">Start</text><text x="475" y="113">Goal</text>
+      <g textAnchor="middle"><rect x="193" y="197" width="154" height="33" fill="#dbeafa"/>
+        <path d="M38 229H502M193 196V236M347 196V236" stroke="#607389" fill="none"/>
+        <text x="270" y="218" fill="#164f91">Arrival window</text>
+        <circle cx="91" cy="229" r="5" fill="#607389"/><circle cx="260" cy="229" r="6" fill="#164f91"/><circle cx="456" cy="229" r="5" fill="#946337"/>
+        <text x="91" y="256" fill="#607389">Early</text><text x="260" y="256" fill="#164f91" fontWeight="bold">On time</text><text x="456" y="256" fill="#946337">Late</text>
+      </g>
+    </svg>
+    <figcaption><strong>TWA-RRT* · UAV path planning</strong>
+      <p>At a fixed flight speed, the shortest route can arrive too early. TWA-RRT* searches for a collision-free route within the required arrival window.</p>
+      <small>Concept sketch based on T. Oh, JAIS (2026), Fig. 1. Original © AIAA.</small>
+      <div className="paperlinks"><a href={paper?.url}>Paper</a><a href={paper?.codeUrl}>Code</a></div>
+    </figcaption>
+  </figure>;
+}
 
 export default function Home() {
-  return (
-    <PageFrame>
-      <section className="hero section-shell">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="pulse-dot" /> Dong Seoul University · Seongnam</p>
-          <h1>Intelligence<br />in <em>motion.</em></h1>
-          <p className="hero-lead">We develop vision and autonomy for systems that must understand complex scenes, choose reliable paths, and act safely in the real world.</p>
-          <p className="hero-identity">Led by Taegeun Oh (오태근), Dong Seoul University (동서울대학교).</p>
+  return <PageFrame>
+    <div className="section-shell academic">
+      <section className="intro-grid">
+        <div>
+          <h1>Vision &amp; Autonomous Intelligence Lab</h1>
+          <p className="affiliation">Department of Electronic Engineering<br/>Dong Seoul University, Korea</p>
+          <p className="pi-line"><Link href="/people">Taegeun Oh, Ph.D.</Link> · Principal Investigator</p>
+          <p>We study how autonomous systems interpret visual scenes, plan paths, and manage UAV missions. We also develop efficient vision models for intelligent vehicles and medical image analysis.</p>
           <ProfileLinks compact />
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/research">Explore our research <span>↗</span></Link>
-            <Link className="text-link" href="/publications">View publications <span>→</span></Link>
-          </div>
         </div>
-        <div className="hero-cycle" aria-label="Closed-loop autonomy: perceive, plan, and act">
-          <div className="cycle-heading"><span>Research framework</span><strong>Closed-loop autonomy</strong></div>
-          <ol>
-            <li><span>01</span><div><strong>Perceive</strong><p>Turn visual scenes into structured understanding.</p></div></li>
-            <li><span>02</span><div><strong>Plan</strong><p>Choose reliable paths under real constraints.</p></div></li>
-            <li><span>03</span><div><strong>Act</strong><p>Execute missions safely and adapt from feedback.</p></div></li>
-          </ol>
-          <div className="cycle-feedback"><span aria-hidden="true">↻</span> Feedback informs the next decision</div>
-        </div>
+        <PlanningFigure />
       </section>
-
-      <section className="metrics-band"><div className="section-shell metrics-grid">
-        <div><strong>{publishedPublicationCounts.journals}</strong><span>International journal papers</span></div>
-        <div><strong>{publishedPublicationCounts.conferences}</strong><span>International conference papers</span></div>
-      </div></section>
-
-      <section className="section-shell content-section news-preview">
-        <div className="section-heading row-heading"><div><p className="eyebrow">Latest news</p><h2>From the lab</h2></div><Link className="text-link" href="/news">All news <span>→</span></Link></div>
-        <div className="news-preview-grid">{featuredNews.slice(0, 3).map((item) => <article className="news-preview-card" key={item.slug}>
-          <div className="news-meta"><time dateTime={item.date}>{item.displayDate}</time><span>{item.category}</span></div>
-          <h3><Link href={item.url}>{item.title}</Link></h3><p>{item.summary}</p>
-          <Link className="news-read-link" href={item.url}>Read more <span aria-hidden="true">→</span></Link>
-        </article>)}</div>
-      </section>
-
-      <section className="section-shell content-section">
-        <div className="section-heading split-heading"><div><p className="eyebrow">Research areas</p><h2>Four directions.<br />One research agenda.</h2></div><p>We connect reliable autonomy, constrained planning, multi-task perception, and medical image intelligence within one coherent research program.</p></div>
-        <div className="research-grid">
-          {researchAreas.map((area) => <Link className="research-card" href={`/research#${area.id}`} key={area.id}>
-            <figure className="research-card-media"><Image src={area.image} alt="" width={1448} height={1086} sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 980px) 50vw, 590px" unoptimized /></figure>
-            <div className="research-card-body"><div className="research-card-meta"><span>{area.number}</span><span>{area.kicker}</span></div><h3>{area.title}</h3><p>{area.cardSummary}</p><span className="card-arrow" aria-hidden="true">↗</span></div>
-          </Link>)}
-        </div>
-      </section>
-
-      <section className="section-shell content-section publication-preview">
-        <div className="section-heading row-heading"><div><p className="eyebrow">Publications</p><h2>Latest published work</h2></div><Link className="text-link" href="/publications">All publications <span>→</span></Link></div>
-        <div className="featured-publications">{latestPublications.map((item) => <article key={item.id}><div className="featured-meta"><span>{item.year}</span><span>{item.venue}</span></div><h3>{item.url ? <a href={item.url} target="_blank" rel="noreferrer">{item.title}</a> : item.title}</h3><p className="featured-authors">{item.authors}</p><p className="featured-links">{item.url && <a className="publication-resource-link" href={item.url} target="_blank" rel="noreferrer">Paper</a>}{item.dbUrl && <><span>·</span><a className="publication-resource-link" href={item.dbUrl} target="_blank" rel="noreferrer">DB</a></>}{item.codeUrl && <><span>·</span><a className="publication-resource-link" href={item.codeUrl} target="_blank" rel="noreferrer">Code</a></>}</p></article>)}</div>
-      </section>
-
-      <RecruitmentCallout />
-    </PageFrame>
-  );
+      <div className="work-grid">
+        <section><h2>Selected Publications</h2>
+          {selected.map(p => <article key={p.id}>
+            <small>{p.venue} · {p.year}</small>
+            <h3><a href={p.url}>{p.title}</a></h3><p>{p.authors}</p>
+            <div className="paperlinks">{p.url && <a href={p.url}>Paper</a>}{p.codeUrl && <a href={p.codeUrl}>Code</a>}{p.dbUrl && <a href={p.dbUrl}>Data</a>}</div>
+          </article>)}
+          <Link href="/publications">All publications →</Link>
+        </section>
+        <aside><h2>News</h2>
+          {featuredNews.slice(0,3).map(n => <article key={n.slug}><time dateTime={n.date}>{n.displayDate}</time><h3><Link href={n.url}>{n.title}</Link></h3></article>)}
+          <Link href="/news">All news →</Link>
+          <h2 className="areas-heading">Research Areas</h2>
+          {researchAreas.map(a => <Link className="topic-row" key={a.id} href={"/research#" + a.id}>{a.title}</Link>)}
+        </aside>
+      </div>
+    </div>
+    <RecruitmentCallout />
+  </PageFrame>;
 }
